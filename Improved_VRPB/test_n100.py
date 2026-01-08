@@ -54,9 +54,9 @@ tester_params = {
         'use_cuda': USE_CUDA,
         'cuda_device_num': CUDA_DEVICE_NUM,
         'model_load': {
-            'path': './result/20220927_121321_train_cvrp_n20_with_instNorm',
-            # directory path of pre-trained model and log files saved.
-            'epoch': 100,  # epoch version of pre-trained model to laod.
+            'path': '/home/hieu/Downloads/Code/AI4Fintech/VRPB/Improved_VRPB/result/20251217_005623_train_cvrp_n20_with_instNorm',
+            # directory path of pre-trained model and log files saved
+            'epoch': 10,  # epoch version of pre-trained model to laod.
         },
         'test_episodes': 1,
         'test_batch_size': 1,
@@ -71,6 +71,23 @@ tester_params = {
 if tester_params['augmentation_enable']:
         tester_params['test_batch_size'] = tester_params['aug_batch_size']
 
+
+def generate_dummy_data_if_needed():
+    filename = tester_params['test_data_load']['filename']
+    if not os.path.exists(filename):
+        print(f"Test data file not found. Generating dummy data at: {filename}")
+        if not os.path.exists(os.path.dirname(filename)):
+            os.makedirs(os.path.dirname(filename))
+
+        problem_size = env_params['problem_size']
+        data = {
+            'depot_xy': torch.rand(1, 1, 2),
+            'node_xy': torch.rand(1, problem_size, 2),
+            'node_demand': (torch.rand(1, problem_size) - 0.5) * 2 / (problem_size/2) # Random delivery/pickup
+        }
+        torch.save(data, filename)
+
+
 logger_params = {
         'log_file': {
             'desc': str(20), # File names that can be modified as needed
@@ -83,6 +100,8 @@ logger_params = {
 def main():
     if DEBUG_MODE:
         _set_debug_mode()
+
+    generate_dummy_data_if_needed()
 
     create_logger(**logger_params)
     _print_config()
@@ -113,12 +132,3 @@ def _print_config():
 
 if __name__ == "__main__":
     main()
-
-
-
-
-
-
-
-
-

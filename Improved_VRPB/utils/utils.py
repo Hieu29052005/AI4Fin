@@ -324,7 +324,7 @@ def copy_all_src(dst_root):
         if hasattr(value, '__file__') and value.__file__:
             src_abspath = os.path.abspath(value.__file__)
 
-            if os.path.commonprefix([home_dir, src_abspath]) == home_dir:
+            if os.path.exists(src_abspath) and os.path.commonprefix([home_dir, src_abspath]) == home_dir:
                 dst_filepath = os.path.join(dst_path, os.path.basename(src_abspath))
 
                 if os.path.exists(dst_filepath):
@@ -339,4 +339,3 @@ def copy_all_src(dst_root):
                     dst_filepath = filepath.format(post_index)
 
                 shutil.copy(src_abspath, dst_filepath)
-

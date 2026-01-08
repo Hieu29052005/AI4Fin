@@ -62,7 +62,7 @@ optimizer_params = {
 trainer_params = {
     'use_cuda': USE_CUDA,
     'cuda_device_num': CUDA_DEVICE_NUM,
-    'epochs': 100,
+    'epochs': 10,
     'train_episodes': 10000,
     'train_batch_size': 64,
     'prev_model_path': None,

@@ -53,9 +53,9 @@ tester_params = {
         'use_cuda': USE_CUDA,
         'cuda_device_num': CUDA_DEVICE_NUM,
         'model_load': {
-            'path': './result/20220930_124110_train_cvrp_n20_with_instNorm',
+            'path': './result/20251216_233521_train_cvrp_n20_with_instNorm',
             # directory path of pre-trained model and log files saved.
-            'epoch': 100,  # epoch version of pre-trained model to laod.
+            'epoch': 10,  # epoch version of pre-trained model to laod.
         },
         'test_episodes': 1,
         'test_batch_size': 1,
@@ -64,7 +64,7 @@ tester_params = {
         'aug_batch_size': 1,
         'test_data_load': {
             'enable': True,
-            'filename': '../test_data/vrpb0.pt' # Data files that need to be tested
+            'filename': os.path.join(os.path.dirname(__file__), '..', 'test_data', 'vrpb0.pt') # Data files that need to be tested
         },
     }
 if tester_params['augmentation_enable']:
@@ -112,6 +112,3 @@ def _print_config():
 
 if __name__ == "__main__":
     main()
-
-
-

@@ -338,5 +338,6 @@ def copy_all_src(dst_root):
 
                     dst_filepath = filepath.format(post_index)
 
-                shutil.copy(src_abspath, dst_filepath)
-
+                # Check if the source file actually exists before copying
+                if os.path.exists(src_abspath):
+                    shutil.copy(src_abspath, dst_filepath)
